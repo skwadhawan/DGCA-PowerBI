@@ -1,0 +1,7 @@
+Airline_Code,Airline_Name,Carrier_Type,HQ_City,Fleet_Size_Approx,Brand_Color,Is_IndiGo
+6E,IndiGo,LCC,Gurugram,385,#00D4FF,Yes
+AI,Air India Group,FSC / Hybrid,Gurugram,210,#F5C542,No
+QP,Akasa Air,LCC,Mumbai,28,#FF8C42,No
+SG,SpiceJet,LCC,Gurugram,32,#FF5C77,No
+9I,Alliance Air,Regional,New Delhi,20,#A78BFA,No
+S5,Star Air,Regional,Bengaluru,11,#34D399,No

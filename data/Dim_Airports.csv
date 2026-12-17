@@ -1,0 +1,19 @@
+Airport_Code,Airport_Name,City,State,Region,Airport_Tier,Geography_Type,Latitude,Longitude,Country
+DEL,Indira Gandhi International,New Delhi,Delhi,North,Metro,Inland,28.5562,77.1,India
+BOM,Chhatrapati Shivaji Maharaj Intl,Mumbai,Maharashtra,West,Metro,Coastal,19.0896,72.8656,India
+BLR,Kempegowda International,Bengaluru,Karnataka,South,Metro,Inland,13.1986,77.7066,India
+HYD,Rajiv Gandhi International,Hyderabad,Telangana,South,Metro,Inland,17.2403,78.4294,India
+CCU,Netaji Subhas Chandra Bose Intl,Kolkata,West Bengal,East,Metro,Coastal,22.6547,88.4467,India
+MAA,Chennai International,Chennai,Tamil Nadu,South,Metro,Coastal,12.9941,80.1709,India
+AMD,Sardar Vallabhbhai Patel Intl,Ahmedabad,Gujarat,West,Tier-1,Inland,23.0772,72.6347,India
+PNQ,Pune International,Pune,Maharashtra,West,Tier-1,Inland,18.5822,73.9197,India
+COK,Cochin International,Kochi,Kerala,South,Tier-1,Coastal,10.152,76.4019,India
+GOI,Goa (Dabolim / Mopa),Goa,Goa,West,Tier-1,Coastal,15.3808,73.8314,India
+LKO,Chaudhary Charan Singh Intl,Lucknow,Uttar Pradesh,North,Tier-2,Inland,26.7606,80.8893,India
+JAI,Jaipur International,Jaipur,Rajasthan,North,Tier-2,Inland,26.8242,75.8122,India
+GAU,Lokpriya Gopinath Bordoloi Intl,Guwahati,Assam,Northeast,Tier-2,Inland,26.1061,91.5859,India
+PAT,Jay Prakash Narayan Intl,Patna,Bihar,East,Tier-2,Inland,25.5913,85.088,India
+TRV,Thiruvananthapuram Intl,Thiruvananthapuram,Kerala,South,Tier-2,Coastal,8.4821,76.92,India
+VTZ,Visakhapatnam International,Visakhapatnam,Andhra Pradesh,South,Tier-2,Coastal,17.7212,83.2245,India
+SXR,Sheikh ul-Alam International,Srinagar,Jammu & Kashmir,North,Tier-2,Inland,33.9871,74.7742,India
+IXC,Shaheed Bhagat Singh Intl,Chandigarh,Chandigarh,North,Tier-2,Inland,30.6735,76.7885,India

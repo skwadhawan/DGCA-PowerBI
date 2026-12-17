@@ -1,0 +1,134 @@
+// =========================================================================
+// INDI-GO 6E | DGCA INDIA DOMESTIC AVIATION ANALYTICS — DAX MEASURES
+// Create a dedicated Measure Table in Power BI: Home -> Enter Data -> "_Measures"
+// Organize measures into Display Folders in Model View for clean portfolio hygiene.
+// =========================================================================
+
+// -------------------------------------------------------------------------
+// FOLDER: 01_Core_Operations
+// -------------------------------------------------------------------------
+Total Scheduled Flights = SUM(Fact_Airport_Flights[Scheduled_Flights])
+
+Total Operated Flights = SUM(Fact_Airport_Flights[Operated_Flights])
+
+Total Passengers = SUM(Fact_Airport_Flights[Passengers_Carried])
+
+Total Passengers (M) = DIVIDE([Total Passengers], 1000000, 0)
+
+Total Available Seats = SUM(Fact_Airport_Flights[Available_Seats])
+
+On-Time Flights = SUM(Fact_Airport_Flights[OnTime_Flights])
+
+Delayed Flights (>15m) = SUM(Fact_Airport_Flights[Delayed_Flights_15m])
+
+Cancelled Flights = SUM(Fact_Airport_Flights[Cancelled_Flights])
+
+Diverted Flights = SUM(Fact_Airport_Flights[Diverted_Flights])
+
+// -------------------------------------------------------------------------
+// FOLDER: 02_OTP_and_Delays
+// -------------------------------------------------------------------------
+OTP % = DIVIDE([On-Time Flights], [Total Operated Flights], 0)
+
+Delay Rate % = DIVIDE([Delayed Flights (>15m)], [Total Operated Flights], 0)
+
+Cancellation Rate % = DIVIDE([Cancelled Flights], [Total Scheduled Flights], 0)
+
+Diversion Rate % = DIVIDE([Diverted Flights], [Total Operated Flights], 0)
+
+Flight Completion Factor % = DIVIDE([Total Operated Flights], [Total Scheduled Flights], 0)
+
+Avg Delay per Delayed Flight (Min) =
+DIVIDE(
+    SUM(Fact_Airport_Flights[Total_Delay_Minutes]),
+    [Delayed Flights (>15m)],
+    0
+)
+
+Avg Delay per Operated Flight (Min) =
+DIVIDE(
+    SUM(Fact_Airport_Flights[Total_Delay_Minutes]),
+    [Total Operated Flights],
+    0
+)
+
+Avg Turnaround Time (Min) = AVERAGE(Fact_Airport_Flights[Avg_Turnaround_Min])
+
+DGCA OTP Benchmark Target = 0.85
+
+// -------------------------------------------------------------------------
+// FOLDER: 03_Capacity_and_Market_Share
+// -------------------------------------------------------------------------
+Passenger Load Factor (PLF) % =
+DIVIDE([Total Passengers], [Total Available Seats], 0)
+
+Domestic Market Share % =
+DIVIDE(
+    [Total Passengers],
+    CALCULATE([Total Passengers], ALL(Dim_Airlines)),
+    0
+)
+
+Airport Traffic Share % =
+DIVIDE(
+    [Total Operated Flights],
+    CALCULATE([Total Operated Flights], ALL(Dim_Airports)),
+    0
+)
+
+// -------------------------------------------------------------------------
+// FOLDER: 04_IndiGo_vs_Industry_Benchmark
+// -------------------------------------------------------------------------
+IndiGo OTP % =
+CALCULATE([OTP %], Dim_Airlines[Airline_Code] = "6E")
+
+Industry Avg OTP % =
+CALCULATE([OTP %], ALL(Dim_Airlines))
+
+IndiGo OTP vs Industry (pp) =
+([IndiGo OTP %] - [Industry Avg OTP %]) * 100
+
+IndiGo Market Share % =
+DIVIDE(
+    CALCULATE([Total Passengers], Dim_Airlines[Airline_Code] = "6E"),
+    CALCULATE([Total Passengers], ALL(Dim_Airlines)),
+    0
+)
+
+// -------------------------------------------------------------------------
+// FOLDER: 05_Time_Intelligence_and_Rolling
+// -------------------------------------------------------------------------
+Operated Flights PY =
+CALCULATE([Total Operated Flights], SAMEPERIODLASTYEAR(Dim_Date[Date]))
+
+YoY Flights Growth % =
+DIVIDE([Total Operated Flights] - [Operated Flights PY], [Operated Flights PY], 0)
+
+Passengers PY =
+CALCULATE([Total Passengers], SAMEPERIODLASTYEAR(Dim_Date[Date]))
+
+YoY Passengers Growth % =
+DIVIDE([Total Passengers] - [Passengers PY], [Passengers PY], 0)
+
+Rolling 3M OTP % =
+CALCULATE(
+    [OTP %],
+    DATESINPERIOD(Dim_Date[Date], MAX(Dim_Date[Date]), -3, MONTH)
+)
+
+// -------------------------------------------------------------------------
+// FOLDER: 06_Dynamic_Titles_and_Conditional_Formatting
+// -------------------------------------------------------------------------
+OTP Status Color =
+SWITCH(
+    TRUE(),
+    [OTP %] >= 0.85, "#10B981",   // Green: Meets DGCA Target
+    [OTP %] >= 0.78, "#F5C542",   // Gold: Watchlist
+    "#FF5C77"                     // Coral Red: Action Needed
+)
+
+Dynamic Dashboard Subtitle =
+VAR SelAirline = SELECTEDVALUE(Dim_Airlines[Airline_Name], "All Indian Domestic Carriers")
+VAR SelYear = SELECTEDVALUE(Dim_Date[Year], "2024–2025")
+RETURN
+"DGCA Domestic Aviation Analytics  |  Carrier: " & SelAirline & "  |  Period: " & SelYear
